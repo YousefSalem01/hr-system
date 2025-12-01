@@ -21,12 +21,12 @@ export const Sidebar: React.FC = () => {
   return (
     <div 
       className={`bg-white flex flex-col h-full transition-all duration-300 ${isCollapsed ? 'w-20' : 'w-64'}`}
-      style={{ borderRight: '0.6px solid #D5D7DA' }}
+      style={{ borderRight: '1px solid #D5D7DA' }}
     >
       {/* Logo Section */}
       <div 
-        className="flex items-center justify-between px-6 h-24"
-        style={{ borderBottom: '0.6px solid #D5D7DA' }}
+        className="flex items-center justify-between px-6 h-24 shrink-0"
+        style={{ borderBottom: '1px solid #D5D7DA' }}
       >
         {!isCollapsed && (
           <div className="flex items-center">
@@ -67,8 +67,8 @@ export const Sidebar: React.FC = () => {
 
       {/* Settings and Logout */}
       <div 
-        className="px-4 py-4 space-y-1"
-        style={{ borderTop: '0.6px solid #D5D7DA' }}
+        className="px-4 py-4 space-y-1 shrink-0"
+        style={{ borderTop: '1px solid #D5D7DA' }}
       >
         <NavLink
           to="/settings"

@@ -25,8 +25,8 @@ export const Header: React.FC<HeaderProps> = ({
   }, []);
 
   return (
-    <header className="bg-white" style={{ borderBottom: '0.6px solid #D5D7DA' }}>
-      <div className="flex items-center justify-between h-24 px-10 py-4">
+    <header className="bg-white shrink-0" style={{ borderBottom: '1px solid #D5D7DA', height: '96px' }}>
+      <div className="flex items-center justify-between h-full px-10 py-4">
         {/* Left: Company Name */}
         <div className="flex items-center">
           <h1 className="text-2xl font-bold text-[#EF4444]">Specialists Tax Consultancy</h1>
