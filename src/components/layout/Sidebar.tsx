@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Icon } from '@iconify/react';
 import Logo from '../../assets/logo/logo.svg';
@@ -15,12 +15,34 @@ const navigation = [
   { name: 'Departments', href: '/departments', icon: 'mdi:office-building-outline' },
 ];
 
-export const Sidebar: React.FC = () => {
+interface SidebarProps {
+  isMobileMenuOpen?: boolean;
+  onClose?: () => void;
+}
+
+export const Sidebar: React.FC<SidebarProps> = ({ 
+  isMobileMenuOpen = false,
+  onClose
+}) => {
   const [isCollapsed, setIsCollapsed] = useState(false);
 
+  // Close mobile menu on route change
+  useEffect(() => {
+    if (isMobileMenuOpen && onClose) {
+      const handleRouteChange = () => onClose();
+      window.addEventListener('popstate', handleRouteChange);
+      return () => window.removeEventListener('popstate', handleRouteChange);
+    }
+  }, [isMobileMenuOpen, onClose]);
+
   return (
-    <div 
-      className={`bg-white flex flex-col h-full transition-all duration-300 ${isCollapsed ? 'w-20' : 'w-64'}`}
+    <aside 
+      className={`
+        bg-white flex flex-col h-full transition-all duration-300 
+        fixed lg:relative top-0 left-0 z-40
+        ${isCollapsed ? 'w-20' : 'w-64'}
+        ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
+      `}
       style={{ borderRight: '1px solid #D5D7DA' }}
     >
       {/* Logo Section */}
@@ -35,25 +57,43 @@ export const Sidebar: React.FC = () => {
               alt="Company Logo" 
               className="w-12 h-12 object-contain"
             />
-            <div className="w-12 h-12 bg-linear-to-br from-red-400 to-red-600 rounded-lg items-center justify-center hidden">
-              <Icon icon="mdi:office-building" className="text-white text-2xl" />
-            </div>
-
           </div>
         )}
-        <button 
-          onClick={() => setIsCollapsed(!isCollapsed)}
-          className="p-1.5 hover:bg-gray-100 rounded-lg transition-colors"
-        >
-          <Icon 
-            icon={isCollapsed ? "mdi:chevron-right" : "mdi:chevron-left"} 
-            className="text-gray-600 text-xl" 
-          />
-        </button>
+        
+        <div className="flex items-center gap-2">
+          {/* Close button for mobile */}
+          <button 
+            onClick={onClose}
+            className="lg:hidden p-1.5 hover:bg-gray-100 rounded-lg transition-colors"
+            aria-label="Close menu"
+          >
+            <Icon icon="mdi:close" className="text-gray-600 text-xl" />
+          </button>
+          
+          {/* Collapse/Expand button for desktop */}
+          <button 
+            onClick={() => setIsCollapsed(!isCollapsed)}
+            className="hidden lg:block p-1.5 hover:bg-gray-100 rounded-lg transition-colors"
+            aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          >
+            <Icon 
+              icon={isCollapsed ? "mdi:chevron-right" : "mdi:chevron-left"} 
+              className="text-gray-600 text-xl" 
+            />
+          </button>
+        </div>
       </div>
 
       {/* Navigation */}
-      <nav className={`flex-1 py-6 space-y-1 overflow-y-auto ${isCollapsed ? 'px-4' : 'px-0'}`}>
+      <nav 
+        className={`flex-1 py-6 space-y-1 overflow-y-auto ${isCollapsed ? 'px-4' : 'px-0'}`}
+        onClick={() => {
+          // Close mobile menu when navigation item is clicked
+          if (isMobileMenuOpen && onClose) {
+            onClose();
+          }
+        }}
+      >
         {navigation.map((item) => (
           <ChipItem
             key={item.name}
@@ -98,6 +138,6 @@ export const Sidebar: React.FC = () => {
           {!isCollapsed && <span>Log out</span>}
         </button>
       </div>
-    </div>
+    </aside>
   );
 };

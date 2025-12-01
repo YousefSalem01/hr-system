@@ -85,15 +85,15 @@ export const GenericTable = <T extends Record<string, any>>({
   };
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-6">
+    <div className="bg-white rounded-lg border border-gray-200 p-4 md:p-6">
       {/* Header */}
       {(title || onViewAll) && (
-        <div className="flex items-center justify-between mb-6">
-          {title && <h3 className="text-lg font-semibold text-gray-900">{title}</h3>}
+        <div className="flex items-center justify-between mb-4 md:mb-6">
+          {title && <h3 className="text-base md:text-lg font-semibold text-gray-900">{title}</h3>}
           {onViewAll && (
             <button 
               onClick={onViewAll}
-              className="text-sm font-medium text-red-500 hover:text-red-600 transition-colors"
+              className="text-xs md:text-sm font-medium text-red-500 hover:text-red-600 transition-colors"
             >
               View All
             </button>
@@ -162,13 +162,13 @@ export const GenericTable = <T extends Record<string, any>>({
 
       {/* Pagination */}
       {pagination.enabled && data.length > 0 && (
-        <div className="flex items-center justify-between mt-6 pt-4 border-t border-gray-200">
-          <div className="flex items-center gap-2">
-            <span className="text-sm text-gray-600">Rows per page:</span>
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-4 md:mt-6 pt-4 border-t border-gray-200">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-xs md:text-sm text-gray-600 whitespace-nowrap">Rows per page:</span>
             <select
               value={pageSize}
               onChange={(e) => handlePageSizeChange(Number(e.target.value))}
-              className="px-3 py-1 border border-gray-300 rounded-lg text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
+              className="px-2 md:px-3 py-1 border border-gray-300 rounded-lg text-xs md:text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
             >
               {pagination.pageSizeOptions?.map((size) => (
                 <option key={size} value={size}>
@@ -176,28 +176,34 @@ export const GenericTable = <T extends Record<string, any>>({
                 </option>
               ))}
             </select>
-            <span className="text-sm text-gray-600 ml-4">
+            <span className="text-xs md:text-sm text-gray-600 whitespace-nowrap">
               Showing {startIndex + 1} to {Math.min(endIndex, data.length)} of {data.length}
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 md:gap-2">
             <button
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}
-              className="p-2 rounded-lg text-gray-700 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="p-1.5 md:p-2 rounded-lg text-gray-700 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
-              <Icon icon="mdi:chevron-left" className="text-xl" />
+              <Icon icon="mdi:chevron-left" className="text-lg md:text-xl" />
             </button>
             
-            {renderPageNumbers()}
+            <div className="hidden sm:flex items-center gap-1 md:gap-2">
+              {renderPageNumbers()}
+            </div>
+            
+            <div className="sm:hidden text-xs text-gray-600 px-2">
+              {currentPage} / {totalPages}
+            </div>
             
             <button
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages}
-              className="p-2 rounded-lg text-gray-700 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="p-1.5 md:p-2 rounded-lg text-gray-700 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
-              <Icon icon="mdi:chevron-right" className="text-xl" />
+              <Icon icon="mdi:chevron-right" className="text-lg md:text-xl" />
             </button>
           </div>
         </div>
