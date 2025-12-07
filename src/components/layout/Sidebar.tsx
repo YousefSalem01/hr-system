@@ -71,16 +71,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </button>
           
           {/* Collapse/Expand button for desktop */}
-          <button 
-            onClick={() => setIsCollapsed(!isCollapsed)}
+        <button 
+          onClick={() => setIsCollapsed(!isCollapsed)}
             className="hidden lg:block p-1.5 hover:bg-gray-100 rounded-lg transition-colors"
             aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          >
-            <Icon 
-              icon={isCollapsed ? "mdi:chevron-right" : "mdi:chevron-left"} 
-              className="text-gray-600 text-xl" 
-            />
-          </button>
+        >
+          <Icon 
+            icon={isCollapsed ? "mdi:chevron-right" : "mdi:chevron-left"} 
+            className="text-gray-600 text-xl" 
+          />
+        </button>
         </div>
       </div>
 
